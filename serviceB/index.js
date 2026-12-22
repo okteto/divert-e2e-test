@@ -1,9 +1,17 @@
 import got from "got";
 import express from "express";
+import grpc from "@grpc/grpc-js";
+import protoLoader from "@grpc/proto-loader";
 
 const app = express();
 const baggageHeader = "baggage";
 const PORT = 8080;
+const ADMIN_PORT = 8081;
+const GRPC_PORT = 9090;
+
+const { greeter } = grpc.loadPackageDefinition(
+  protoLoader.loadSync("greeter.proto"),
+);
 
 function getBaggageHeader(headers) {
   if (headers && headers[baggageHeader]) {
@@ -63,3 +71,34 @@ app.get("/chain", async function (req, res) {
 app.listen(PORT, function () {
   console.log("Started service-b server on %d", PORT);
 });
+
+const admin = express();
+
+admin.get("/admin", function (req, res) {
+  res.send(`Service B admin says hello from ${process.env.OKTETO_NAMESPACE}!`);
+});
+
+admin.listen(ADMIN_PORT, function () {
+  console.log("Started service-b admin server on %d", ADMIN_PORT);
+});
+
+const grpcServer = new grpc.Server();
+
+grpcServer.addService(greeter.Greeter.service, {
+  Hello(call, callback) {
+    callback(null, {
+      message: `Service B gRPC says hello from ${process.env.OKTETO_NAMESPACE}!`,
+    });
+  },
+});
+
+grpcServer.bindAsync(
+  `0.0.0.0:${GRPC_PORT}`,
+  grpc.ServerCredentials.createInsecure(),
+  function (err) {
+    if (err) {
+      throw err;
+    }
+    console.log("Started service-b gRPC server on %d", GRPC_PORT);
+  },
+);

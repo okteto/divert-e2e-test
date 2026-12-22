@@ -4,7 +4,14 @@ deploy:
     services:
       - serviceb
   divert:
-    namespace: $SHARED_NAMESPACE
+    # The traffic for service B with the divert header goes to the service B of this namespace
+    services:
+      - name: serviceb
+        namespace: $SHARED_NAMESPACE
+    # Endpoint of service A in this namespace, which adds the divert header to every request
+    hosts:
+      - httpRoute: servicea
+        namespace: $SHARED_NAMESPACE
 dev:
   serviceb:
     command: bash

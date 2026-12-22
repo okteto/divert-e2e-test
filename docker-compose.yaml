@@ -1,25 +1,28 @@
 services:
   servicea:
     build:
-      context: servicea
+      context: serviceA
     ports:
       - 8080:8080
     resources:
       requests:
         cpu: "20m"
         memory: "100Mi"
+  # Service B has several ports: 8080 is its HTTP API, 8081 another HTTP server and 9090 a gRPC server
   serviceb:
     build:
-      context: serviceb
+      context: serviceB
     ports:
       - 8080:8080
+      - 8081
+      - 9090
     resources:
       requests:
         cpu: "20m"
         memory: "100Mi"
   servicec:
     build:
-      context: servicec
+      context: serviceC
     ports:
       - 8080
     resources:

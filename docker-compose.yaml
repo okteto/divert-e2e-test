@@ -24,7 +24,7 @@ services:
     build:
       context: serviceC
     ports:
-      - 8080
+      - 8080:8080
     resources:
       requests:
         cpu: "20m"

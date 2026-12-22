@@ -50,6 +50,11 @@ app.get("/", function (req, res) {
   res.send("Service B says hello!");
 });
 
+// returns the baggage header that arrives here, to check what Divert adds to it
+app.get("/baggage", function (req, res) {
+  res.send(getBaggageHeader(req.headers) || "none");
+});
+
 app.get("/chain", async function (req, res) {
   console.log("/chain request");
 

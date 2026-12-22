@@ -9,6 +9,7 @@ deploy:
       - name: serviceb
         namespace: $SHARED_NAMESPACE
     # Endpoint of service A in this namespace, which adds the divert header to every request
+    # Service C also has an endpoint in the Shared Namespace. It is not here, so this namespace has no endpoint for it
     hosts:
       - httpRoute: servicea
         namespace: $SHARED_NAMESPACE

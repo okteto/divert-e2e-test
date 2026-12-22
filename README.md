@@ -11,5 +11,6 @@ Service A calls service B, and service B calls service C. `okteto.serviceb.yaml`
 | `/chain` | The HTTP API of service B (port 8080), which calls service C |
 | `/admin` | Another HTTP server of service B (port 8081) |
 | `/grpc` | The gRPC server of service B (port 9090) |
+| `/baggage` | Nothing: it returns the `baggage` header that arrives. Service B has it too |
 
 The integration tests of Okteto check the text of the responses, so update them if you change it.

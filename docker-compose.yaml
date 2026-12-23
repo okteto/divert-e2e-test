@@ -1,5 +1,9 @@
 services:
   servicea:
+    # Service A calls service B: this annotation gives its pod the divert proxy, which sends each request to the right
+    # service B. Okteto turns the labels of a compose file into Kubernetes annotations
+    labels:
+      divert.okteto.com: "true"
     build:
       context: serviceA
     ports:
